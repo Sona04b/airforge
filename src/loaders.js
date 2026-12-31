@@ -13,17 +13,24 @@ async function loadMolecule(url) {
   const pos = geometryAtoms.getAttribute('position');
   const col = geometryAtoms.getAttribute('color');
   const mesh = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(0.7, 12, 12),
+    new THREE.SphereGeometry(0.35, 12, 12),
     new THREE.MeshStandardMaterial({ roughness: 0.4 }),
     pos.count
   );
-  const m = new THREE.Matrix4();
-  const c = new THREE.Color();
+  const points = [];
+  const a = new THREE.Vector3(), b = new THREE.Vector3();
   for (let i = 0; i < pos.count; i++) {
-    mesh.setMatrixAt(i, m.makeTranslation(pos.getX(i), pos.getY(i), pos.getZ(i)));
-    mesh.setColorAt(i, c.fromBufferAttribute(col, i));
+    a.fromBufferAttribute(pos, i);
+    for (let j = i + 1; j < pos.count; j++) {
+      b.fromBufferAttribute(pos, j);
+      if (a.distanceToSquared(b) < 1.9 * 1.9) points.push(a.clone(), b.clone());
+    }
   }
-  return mesh;
+  const bonds = new THREE.LineSegments(
+    new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({ color: 0x6fdcff })
+  );
+  return new THREE.Group().add(mesh, bonds);
 }
 
 // Centres any model and scales it to the same size.

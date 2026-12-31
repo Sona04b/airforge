@@ -1,5 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 export function createScene(container) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -29,7 +33,20 @@ export function createScene(container) {
     renderer.setSize(innerWidth, innerHeight);
   });
 
-  renderer.setAnimationLoop(() => renderer.render(scene, camera));
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(1.7, 1.75, 96),
+    new THREE.MeshBasicMaterial({ color: 0x1ec8ff, side: THREE.DoubleSide })
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = -1.7;
+  scene.add(ring);
+
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.7, 0.4, 0.5));
+  composer.addPass(new OutputPass());
+  addEventListener('resize', () => composer.setSize(innerWidth, innerHeight));
+  renderer.setAnimationLoop(() => composer.render());
 
   return {
     holder,
