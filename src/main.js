@@ -56,3 +56,14 @@ $('camera').onclick = async () => {
     $('camera').disabled = false;
   }
 };
+
+import { GestureController } from './gestures.js';
+
+const gestures = new GestureController();
+onHands = (hands) => {
+  const { dx, dy, zoom } = gestures.update(hands);
+  view.holder.rotation.y += dx * 6;
+  view.holder.rotation.x += dy * 6;
+  const scale = view.holder.scale.x * zoom;
+  view.holder.scale.setScalar(Math.min(4, Math.max(0.3, scale)));
+};
