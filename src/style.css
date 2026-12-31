@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #050b14;
+  color: #d7f3ff;
+  font-family: system-ui, sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+}
+
+aside {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  width: 260px;
+  padding: 16px;
+  border: 1px solid #1ec8ff55;
+  border-radius: 12px;
+  background: #0a1626dd;
+}
+
+label {
+  display: block;
+  margin: 8px 0;
+}
+
+select, button {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  background: #0f2740;
+  color: inherit;
+  border: 1px solid #1ec8ff;
+  border-radius: 6px;
+}
+
+#preview {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 320px;
+  transform: scaleX(-1);
+}
+
+#video, #overlay {
+  width: 100%;
+  display: block;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}

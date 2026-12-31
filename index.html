@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AirForge</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div id="stage"></div>
+  <aside>
+    <h1>AirForge</h1>
+    <p>Explore Science in 3D with your hands</p>
+    <label>Domain <select id="domain"></select></label>
+    <label>Model <select id="model"></select></label>
+    <p id="info"></p>
+    <button id="camera">Start camera</button>
+    <button id="reset">Reset view</button>
+    <p id="status"></p>
+  </aside>
+  <div id="preview">
+    <video id="video" playsinline muted></video>
+    <canvas id="overlay"></canvas>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
