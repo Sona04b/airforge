@@ -37,20 +37,3 @@ export async function startHands(video, canvas, onHands) {
   }
   frame();
 }
-
-import { startHands } from './hands.js';
-
-let onHands = () => {};
-
-$('camera').onclick = async () => {
-  $('camera').disabled = true;
-  $('status').textContent = 'Starting camera...';
-  try {
-    await startHands($('video'), $('overlay'), (hands) => onHands(hands));
-    $('status').textContent = 'Camera on';
-  } catch (error) {
-    console.error(error);
-    $('status').textContent = 'Camera failed: ' + error.message;
-    $('camera').disabled = false;
-  }
-};
